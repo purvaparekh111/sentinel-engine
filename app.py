@@ -33,3 +33,10 @@ def score(tx: Transaction):
     return Decision(transaction_id=tx.transaction_id, risk_score=risk,
                     decision="review" if risk >= 50 else "allow",
                     reasons=[reason for matched, _, reason in rules if matched])
+
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+@app.get('/dashboard', include_in_schema=False)
+def dashboard():
+    return FileResponse(Path(__file__).with_name('dashboard.html'))
