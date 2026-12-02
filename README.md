@@ -15,3 +15,6 @@ Run `docker compose up --build`. The worker consumes `transactions` and publishe
 
 ## Train and serve the synthetic ML baseline
 Install `requirements.txt` and `ml/requirements.txt`, then run `python ml/train.py` and `uvicorn ml.serve:app --port 8001`. Training prints measured evaluation metrics on synthetic held-out data. Only load trusted locally generated model artifacts. No paid service is required.
+
+## Interactive demo
+Open http://localhost:8000/dashboard after starting the API. The dashboard submits real requests and displays response data and client-observed latency. No external services required.
