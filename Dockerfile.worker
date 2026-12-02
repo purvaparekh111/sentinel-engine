@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY stream-requirements.txt .
+RUN pip install --no-cache-dir -r stream-requirements.txt
+COPY stream_worker.py .
+USER 65534
+CMD ["python", "stream_worker.py"]
