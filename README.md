@@ -9,3 +9,9 @@ Transaction API → schema validation → risk scoring → decision and reason c
 
 ## Limitations
 Rules are illustrative, not a trained fraud model. No real financial data. Kafka, persistent idempotency, trained models and performance evaluation are planned. Do not use for actual financial decisions.
+
+## Free local Kafka stack
+Run `docker compose up --build`. The worker consumes `transactions` and publishes `decisions`; malformed inputs go to `transactions.invalid`. The default API uses heuristic scoring. Delivery is at least once; consumers must deduplicate transaction IDs.
+
+## Train and serve the synthetic ML baseline
+Install `requirements.txt` and `ml/requirements.txt`, then run `python ml/train.py` and `uvicorn ml.serve:app --port 8001`. Training prints measured evaluation metrics on synthetic held-out data. Only load trusted locally generated model artifacts. No paid service is required.
